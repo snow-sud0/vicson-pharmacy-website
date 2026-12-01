@@ -1,0 +1,7 @@
+import { SectionReveal } from '../components/SectionReveal'
+
+export function Visit() {
+  const address = 'Vicson Pharmacy, Uselu, Lagos Road, Beside GT Foods, Benin City, Edo State, Nigeria'
+  const mapQuery = encodeURIComponent(address)
+  return <section className="visit section-pad" id="visit" aria-labelledby="location-title"><SectionReveal><div className="location-layout"><div className="location-copy"><p className="eyebrow eyebrow-green">COME BY WHEN YOU NEED US</p><h2 id="location-title">Find Us in<br /><em>Benin City.</em></h2><p className="location-address">Vicson Pharmacy,<br />Uselu, Lagos Road,<br />Beside GT Foods,<br />Benin City, Edo State, Nigeria.</p><a className="button button-green" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer">Open map search <span aria-hidden="true">↗</span></a><a className="whatsapp-link" href="https://wa.me/2348133890901" target="_blank" rel="noreferrer">WhatsApp <span>+234 813 389 0901</span> ↗</a></div><div className="location-map"><iframe title="Google Maps search for Vicson Pharmacy in Uselu, Benin City" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><span className="map-caption">SEARCHING THE PROVIDED ADDRESS · USELU, BENIN CITY</span></div></div><p className="location-disclaimer">Map results use the supplied address and may not identify an exact pharmacy pin.</p></SectionReveal></section>
+}

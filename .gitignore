@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+choreograph-skill-output.txt
+vercel-*-output.txt
+vercel-design-skills-search.txt
+public/design-reference/
