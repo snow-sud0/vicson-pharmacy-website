@@ -1,5 +1,7 @@
 # Vicson Pharmacy Website
 
+Official Vicson Pharmacy website — group capstone project.
+
 Responsive React and TypeScript website for Vicson Pharmacy. Built with Vite and Tailwind CSS 4. The homepage is intentionally focused on the pharmacy website; it does not include a dashboard, chatbot, product catalogue, or unverified stock information.
 
 ## Requirements
