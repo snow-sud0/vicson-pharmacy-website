@@ -10,7 +10,7 @@ const hours = [
 export function OpeningHours() {
   return <section className="opening-hours section-pad" id="opening-hours" aria-labelledby="hours-title">
     <SectionReveal className="hours-layout">
-      <div className="hours-heading"><p className="eyebrow eyebrow-green">PLAN YOUR VISIT</p><h2 id="hours-title">We’re Here<br /><em>When You Need Us.</em></h2><p>Find a time that works for you. We look forward to welcoming you.</p><span className="hours-location"><i aria-hidden="true" /> USELU, BENIN CITY</span></div>
+      <div className="hours-heading"><p className="eyebrow eyebrow-green">PLAN YOUR VISIT</p><h2 id="hours-title">We’re Here<br />{' '}<em>When You Need Us.</em></h2><p>Find a time that works for you. We look forward to welcoming you.</p><span className="hours-location"><i aria-hidden="true" /> USELU, BENIN CITY</span></div>
       <dl className="hours-list">{hours.map(([day, time]) => <div className={`hours-row${day === 'Sunday' ? ' hours-row-sunday' : ''}`} key={day}><dt>{day}</dt><dd>{time}</dd></div>)}</dl>
     </SectionReveal>
   </section>

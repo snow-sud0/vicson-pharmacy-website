@@ -12,7 +12,7 @@ export function ScrollExperience({ children }: PropsWithChildren) {
   useGSAP(() => {
     const lenis = new Lenis({
       autoRaf: false,
-      anchors: { offset: -86 },
+      anchors: { offset: 0 },
       respectReducedMotion: true,
       smoothWheel: true,
     })
@@ -37,8 +37,8 @@ export function ScrollExperience({ children }: PropsWithChildren) {
       }
 
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
-        gsap.fromTo(element, { autoAlpha: 0, y: 26 }, {
-          autoAlpha: 1,
+        gsap.fromTo(element, { opacity: 0, y: 26 }, {
+          opacity: 1,
           y: 0,
           duration: 0.78,
           ease: 'power3.out',
@@ -49,8 +49,8 @@ export function ScrollExperience({ children }: PropsWithChildren) {
       gsap.utils.toArray<HTMLElement>('[data-reveal-group]').forEach((group) => {
         const items = Array.from(group.children)
         if (!items.length) return
-        gsap.fromTo(items, { autoAlpha: 0, y: 24 }, {
-          autoAlpha: 1,
+        gsap.fromTo(items, { opacity: 0, y: 24 }, {
+          opacity: 1,
           y: 0,
           duration: 0.72,
           stagger: 0.11,
@@ -58,6 +58,69 @@ export function ScrollExperience({ children }: PropsWithChildren) {
           scrollTrigger: { trigger: group, start: 'top 84%', once: true },
         })
       })
+
+      const servicesSection = scope.current?.querySelector<HTMLElement>('#services')
+      const servicesPin = servicesSection?.querySelector<HTMLElement>('[data-services-pin]')
+      const serviceDeck = servicesSection?.querySelector<HTMLElement>('[data-service-deck]')
+      const serviceCards = serviceDeck
+        ? gsap.utils.toArray<HTMLElement>('.service-card', serviceDeck)
+        : []
+
+      if (servicesSection && servicesPin && serviceDeck && serviceCards.length === 4) {
+        servicesSection.classList.add('services--deck-active')
+        gsap.set(serviceCards, {
+          zIndex: (index) => serviceCards.length - index,
+          x: 0,
+          y: (index) => index * 9,
+          scale: (index) => 1 - index * 0.035,
+          rotation: (index) => index % 2 === 0 ? 0 : 1.2,
+          autoAlpha: 1,
+          transformOrigin: '50% 90%',
+        })
+
+        const deckTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: servicesSection,
+            pin: servicesPin,
+            start: 'top top',
+            end: () => `+=${window.innerHeight * 4.2}`,
+            scrub: 0.65,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            pinSpacing: true,
+          },
+        })
+
+        serviceCards.slice(0, -1).forEach((card, index) => {
+          const direction = card.dataset.entrySide === 'left' ? -1 : 1
+          const exitStart = index
+          const exitDuration = 1
+
+          deckTimeline.to(card, {
+            x: () => direction * (window.innerWidth * 0.72 + card.offsetWidth * 0.6),
+            y: -18,
+            rotation: direction * 7,
+            scale: 0.96,
+            duration: exitDuration,
+            ease: 'none',
+          }, exitStart)
+
+          const nextCard = serviceCards[index + 1]
+          if (nextCard) {
+            deckTimeline.to(nextCard, {
+              y: 0,
+              scale: 1,
+              rotation: 0,
+              duration: exitDuration,
+              ease: 'none',
+            }, exitStart)
+          }
+        })
+
+        deckTimeline.to({}, { duration: 0.45 })
+
+        return () => servicesSection.classList.remove('services--deck-active')
+      }
 
       gsap.utils.toArray<HTMLElement>('[data-image-reveal]').forEach((panel) => {
         const image = panel.querySelector<HTMLElement>('.service-card-image, .media-fallback, .delivery-visual-art, .pharmacy-image-art')

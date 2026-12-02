@@ -7,7 +7,7 @@ export function MediaImage({ image, alt, className = '' }: { image: ImageName; a
   const asset = siteImages[image]
   const [failed, setFailed] = useState(false)
 
-  if (failed) return <span className={`media-fallback ${className}`} aria-hidden="true"><span>{asset.label}<small>IMAGE COMING SOON</small></span></span>
+  if (failed) return <span className={`media-fallback ${className}`} aria-hidden="true" />
 
   return <img className={className} src={asset.src} alt={alt} width={asset.width} height={asset.height} loading="lazy" decoding="async" onError={() => setFailed(true)} />
 }
