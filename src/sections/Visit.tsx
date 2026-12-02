@@ -12,26 +12,26 @@ export function Visit() {
           <p className="eyebrow eyebrow-green">COME BY WHEN YOU NEED US</p>
           <h2 id="location-title">Find Us in<br />{' '}<em>Benin City.</em></h2>
           <p className="location-address">Vicson Pharmacy,<br />Uselu, Lagos Road,<br />beside GT Foods,<br />Benin City, Edo State, Nigeria.</p>
-          <a className="button button-green" href={directionsUrl} target="_blank" rel="noreferrer">Get directions <span aria-hidden="true">↗</span></a>
-          <a className="whatsapp-link" href="https://wa.me/2348133890901" target="_blank" rel="noreferrer">WhatsApp <span>+234 813 389 0901</span> ↗</a>
+          <a className="button button-green" href={directionsUrl} target="_blank" rel="noreferrer">Get directions</a>
+          <a className="whatsapp-link" href="https://wa.me/2348133890901" target="_blank" rel="noreferrer">WhatsApp <span>+234 813 389 0901</span></a>
         </div>
         <a className="location-visual" href={googleMapsUrl} target="_blank" rel="noreferrer" aria-label="View Vicson Pharmacy on Google Maps">
           <span className="location-visual-art" aria-hidden="true">
             <svg className="location-route-art" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice">
-              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#cad7c6" strokeWidth="58" strokeLinecap="round" />
-              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#f8f6f0" strokeWidth="43" strokeLinecap="round" />
-              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#b3c5ad" strokeWidth="2" strokeDasharray="2 12" strokeLinecap="round" />
-              <circle cx="302" cy="125" r="54" fill="#d7e2d2" />
-              <path d="M302 63c-31 0-55 24-55 54 0 40 55 98 55 98s55-58 55-98c0-30-24-54-55-54Z" fill="#355844" />
-              <circle cx="302" cy="116" r="16" fill="#f8f6f0" />
-              <circle cx="302" cy="116" r="7" fill="#9caf9b" />
+              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#b7d4bd" strokeWidth="58" strokeLinecap="round" />
+              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#fff4e5" strokeWidth="43" strokeLinecap="round" />
+              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#35a66f" strokeWidth="2" strokeDasharray="2 12" strokeLinecap="round" />
+              <circle cx="302" cy="125" r="54" fill="#f5c84c" />
+              <path d="M302 63c-31 0-55 24-55 54 0 40 55 98 55 98s55-58 55-98c0-30-24-54-55-54Z" fill="#145a40" />
+              <circle cx="302" cy="116" r="16" fill="#fff4e5" />
+              <circle cx="302" cy="116" r="7" fill="#f28c28" />
             </svg>
             <span className="location-art-caption"><span className="location-art-dot" /> Uselu · Benin City</span>
           </span>
           <span className="location-visual-details">
             <span className="location-visual-name">Vicson Pharmacy</span>
             <span className="location-visual-address">Uselu, Lagos Road, beside GT Foods,<br className="location-address-break" /> Benin City, Edo State, Nigeria.</span>
-            <span className="location-visual-link">View on Google Maps <span aria-hidden="true">↗</span></span>
+            <span className="location-visual-link">View on Google Maps</span>
           </span>
         </a>
       </div>
