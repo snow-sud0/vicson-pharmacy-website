@@ -9,6 +9,7 @@ import { OpeningHours } from './sections/OpeningHours'
 import { Visit } from './sections/Visit'
 import { FAQ } from './sections/FAQ'
 import { Contact } from './sections/Contact'
+import { EnquiryForm } from './sections/EnquiryForm'
 import { Footer } from './components/Footer'
 import { ScrollExperience } from './components/ScrollExperience'
 
@@ -27,6 +28,7 @@ export default function App() {
       <Visit />
       <FAQ />
       <Contact />
+      <EnquiryForm />
     </main>
     <Footer />
   </ScrollExperience>
