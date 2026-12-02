@@ -79,12 +79,9 @@ export function Hero({ videoSrc = siteVideos.hero }: HeroProps) {
     {videoSrc && !reduceMotion && !videoUnavailable && !canAdoptPreloadedVideo && <video className={`hero-video${videoReady ? ' is-ready' : ''}`} autoPlay muted loop playsInline preload="auto" {...(posterSrc ? { poster: posterSrc } : {})} aria-hidden="true" onPlaying={() => setVideoReady(true)} onError={() => setVideoUnavailable(true)}><source src={videoSrc} type="video/mp4" /></video>}
     <div className="hero-shade" />
     <div className="hero-content">
-      <p className="eyebrow hero-intro">YOUR NEIGHBOURHOOD PHARMACY <span aria-hidden="true">·</span> BENIN CITY</p>
       <h1 id="hero-title" className="hero-title"><span className="hero-phrase hero-phrase--first"><span className="hero-word">Care</span>{' '}<span className="hero-word">that</span>{' '}<span className="hero-word">feels</span></span>{' '}<em className="hero-phrase hero-phrase--last"><span className="hero-word">Closer</span>{' '}<span className="hero-word">to</span>{' '}<span className="hero-word">home</span></em></h1>
-      <p className="hero-copy">A warm welcome and thoughtful pharmacy care, right here in our community.</p>
       <div className="hero-actions"><a className="button button-light" href={ENQUIRY_FORM_URL}>Enquire with us</a><a className="hero-explore" href="#about">Explore Vicson</a></div>
     </div>
-    <div className="hero-note"><span className="status-dot" /> Uselu, Benin City</div>
     <a className="scroll-cue" href="#about" aria-label="Scroll to explore"><span>SCROLL TO EXPLORE</span><i aria-hidden="true" /></a>
   </section>
 }

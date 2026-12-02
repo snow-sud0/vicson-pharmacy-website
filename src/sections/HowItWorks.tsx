@@ -10,9 +10,9 @@ const steps: ProcessStepData[] = [
 export function HowItWorks() {
   return <section className="how-it-works section-pad" id="how-it-works" aria-labelledby="how-title">
     <SectionReveal>
-      <div className="how-heading"><p className="eyebrow eyebrow-green">A SIMPLE PLACE TO START</p><h2 id="how-title">Getting What You Need<br />{' '}<em>Starts With an Enquiry.</em></h2><p>Use the Enquire button to ask about products, prices, availability and more.</p></div>
+      <div className="how-heading"><h2 id="how-title">Getting What You Need<br />{' '}<em>Starts With an Enquiry.</em></h2></div>
     </SectionReveal>
-    <div className="process-steps" data-reveal-group>{steps.map((step) => <ProcessStep key={step.number} step={step} />)}</div>
+    <div className="process-steps" data-progressive-steps>{steps.map((step) => <ProcessStep key={step.number} step={step} />)}</div>
     <p className="stock-note"><span aria-hidden="true">i</span> Product availability is confirmed by our team after a physical shelf check.</p>
   </section>
 }

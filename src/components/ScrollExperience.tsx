@@ -59,6 +59,27 @@ export function ScrollExperience({ children }: PropsWithChildren) {
         })
       })
 
+      gsap.utils.toArray<HTMLElement>('[data-progressive-steps]').forEach((group) => {
+        const items = Array.from(group.children)
+        if (!items.length) return
+
+        gsap.set(items, { autoAlpha: 0, y: 22 })
+        gsap.to(items, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.32,
+          stagger: 0.18,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 86%',
+            end: () => `bottom ${window.matchMedia('(max-width: 600px)').matches ? '64%' : '58%'}`,
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        })
+      })
+
       const servicesSection = scope.current?.querySelector<HTMLElement>('#services')
       const servicesPin = servicesSection?.querySelector<HTMLElement>('[data-services-pin]')
       const serviceDeck = servicesSection?.querySelector<HTMLElement>('[data-service-deck]')
@@ -83,7 +104,7 @@ export function ScrollExperience({ children }: PropsWithChildren) {
             trigger: servicesSection,
             pin: servicesPin,
             start: 'top top',
-            end: () => `+=${window.innerHeight * 4.2}`,
+            end: () => `+=${window.innerHeight * 3.5}`,
             scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,

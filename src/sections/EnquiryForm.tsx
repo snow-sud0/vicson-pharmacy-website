@@ -69,7 +69,6 @@ export function EnquiryForm() {
   return <section className="enquiry-section section-pad" id="enquiry-form" aria-labelledby="enquiry-title">
     <SectionReveal className="enquiry-inner">
       <div className="enquiry-heading">
-        <p className="eyebrow eyebrow-green">HERE TO HELP</p>
         <h2 id="enquiry-title">How can we help you?</h2>
         <p>Use this form for product enquiries, prices, availability and other pharmacy questions. Our team will get back to you shortly.</p>
       </div>

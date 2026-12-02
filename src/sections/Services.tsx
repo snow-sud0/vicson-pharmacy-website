@@ -13,7 +13,7 @@ export function Services() {
     <div className="services-pin" data-services-pin>
       <div className="services-content">
         <SectionReveal>
-          <div className="services-heading"><div><p className="eyebrow eyebrow-green">HERE FOR THE EVERYDAY</p><h2 id="services-title">A little help<br /><em>goes a long way.</em></h2></div><p className="services-intro">For medicines, baby products or a quick question, we’re here to help you find your way.</p></div>
+          <div className="services-heading"><div><h2 id="services-title">A little help<br /><em>goes a long way.</em></h2></div><p className="services-intro">For medicines, baby products or a quick question, we’re here to help you find your way.</p></div>
         </SectionReveal>
         <div className="services-deck-stage" data-service-deck aria-label="Vicson Pharmacy services">
           {services.map((service) => <ServiceCard key={service.number} service={service} />)}

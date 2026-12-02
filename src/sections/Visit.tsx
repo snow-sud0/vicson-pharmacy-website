@@ -9,7 +9,6 @@ export function Visit() {
     <SectionReveal>
       <div className="location-layout">
         <div className="location-copy">
-          <p className="eyebrow eyebrow-green">COME BY WHEN YOU NEED US</p>
           <h2 id="location-title">Find Us in<br />{' '}<em>Benin City.</em></h2>
           <p className="location-address">Vicson Pharmacy,<br />Uselu, Lagos Road,<br />beside GT Foods,<br />Benin City, Edo State, Nigeria.</p>
           <a className="button button-green" href={directionsUrl} target="_blank" rel="noreferrer">Get directions</a>

@@ -12,5 +12,5 @@ const questions: FAQEntry[] = [
 ]
 
 export function FAQ() {
-  return <section className="faq-section section-pad" id="faq" aria-labelledby="faq-title"><SectionReveal className="faq-layout"><div className="faq-heading"><p className="eyebrow eyebrow-green">A FEW HELPFUL ANSWERS</p><h2 id="faq-title">A Few Things You<br />{' '}<em>Might Want to Know.</em></h2><p>Need a little more help? Our team is happy to hear from you.</p></div><div className="faq-list">{questions.map((item, index) => <FAQItem item={item} index={index} key={item.question} />)}</div></SectionReveal></section>
+  return <section className="faq-section section-pad" id="faq" aria-labelledby="faq-title"><SectionReveal className="faq-layout"><div className="faq-heading"><h2 id="faq-title">A Few Things You<br />{' '}<em>Might Want to Know.</em></h2></div><div className="faq-list">{questions.map((item, index) => <FAQItem item={item} index={index} key={item.question} />)}</div></SectionReveal></section>
 }
