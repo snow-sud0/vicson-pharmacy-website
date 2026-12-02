@@ -556,3 +556,31 @@ button:focus-visible,
   .menu-toggle span, .menu-open .menu-toggle span:first-child, .menu-open .menu-toggle span:last-child { transform: none; }
   .button, .button:hover, .button:active, .service-card, .service-card:hover, .service-card-image { transform: none; }
 }
+
+/* Keep the official Botpress launcher and panel clear of screen edges. */
+.bpFabWrapper {
+  right: max(20px, env(safe-area-inset-right)) !important;
+  bottom: max(20px, env(safe-area-inset-bottom)) !important;
+}
+.bpWebchat {
+  right: max(20px, env(safe-area-inset-right)) !important;
+  bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  width: min(400px, calc(100vw - 32px)) !important;
+  height: min(640px, calc(100dvh - 112px)) !important;
+  max-height: calc(100dvh - 112px) !important;
+}
+
+@media (max-width: 37.5rem) {
+  .bpFabWrapper {
+    right: max(16px, env(safe-area-inset-right)) !important;
+    bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  }
+  .bpWebchat {
+    left: auto !important;
+    right: max(12px, env(safe-area-inset-right)) !important;
+    bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+    width: min(400px, calc(100vw - 24px)) !important;
+    height: min(620px, calc(100dvh - 104px)) !important;
+    max-height: calc(100dvh - 104px) !important;
+  }
+}
