@@ -3,7 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f8f5" />
+    <script>
+      (() => {
+        const navigation = performance.getEntriesByType('navigation')[0];
+        if (navigation?.type !== 'reload' || window.location.hash) return;
+        const previousRestoration = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        const restore = () => {
+          history.scrollRestoration = previousRestoration;
+          ['pointerdown', 'keydown', 'wheel', 'touchstart', 'pagehide'].forEach((eventName) => {
+            window.removeEventListener(eventName, restore);
+          });
+        };
+        ['pointerdown', 'keydown', 'wheel', 'touchstart', 'pagehide'].forEach((eventName) => {
+          window.addEventListener(eventName, restore, { once: true, passive: eventName !== 'keydown' });
+        });
+      })();
+    </script>
+    <meta name="theme-color" content="#f7f4ec" />
     <meta name="description" content="Vicson Pharmacy in Benin City, Edo State. Visit us in Uselu or contact our team on WhatsApp." />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
@@ -23,6 +41,7 @@
     <meta name="twitter:image" content="https://vicson-pharmacy-website.vercel.app/images/pharmacist-consultation.jpg" />
     <meta name="twitter:image:alt" content="A pharmacist speaking with a customer inside a pharmacy." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/vicson-pharmacy-hero-poster.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" />

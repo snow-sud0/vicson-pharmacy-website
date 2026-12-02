@@ -3,16 +3,26 @@ import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ENQUIRY_FORM_URL } from '../config/site'
 import { siteVideos } from '../config/media'
-import SplitText from '../components/react-bits/SplitText'
 
-type HeroProps = { videoSrc?: string; posterSrc?: string }
+type HeroProps = { videoSrc?: string }
 
-export function Hero({ videoSrc = siteVideos.hero, posterSrc = siteVideos.heroPoster }: HeroProps) {
+export function Hero({ videoSrc = siteVideos.hero }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null)
   const [videoUnavailable, setVideoUnavailable] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
+  const posterSrc = siteVideos.heroPoster
   useGSAP(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduceMotion) return
+    gsap.fromTo('.hero-word', { autoAlpha: 0, y: 18 }, {
+      autoAlpha: 1,
+      y: 0,
+      duration: 0.72,
+      stagger: 0.075,
+      delay: 0.08,
+      ease: 'power3.out',
+      onComplete: () => gsap.set('.hero-word', { clearProps: 'transform,opacity,visibility' }),
+    })
     gsap.fromTo('.hero-intro, .hero-copy, .hero-actions', { opacity: 0, y: 16 }, {
       opacity: 1,
       y: 0,
@@ -26,11 +36,11 @@ export function Hero({ videoSrc = siteVideos.hero, posterSrc = siteVideos.heroPo
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return <section className="hero" id="home" aria-labelledby="hero-title" ref={heroRef}>
     {posterSrc && <div className="hero-poster" style={{ backgroundImage: `url(${posterSrc})` }} aria-hidden="true" />}
-    {videoSrc && !reduceMotion && !videoUnavailable && <video className="hero-video" autoPlay muted loop playsInline preload="auto" {...(posterSrc ? { poster: posterSrc } : {})} aria-hidden="true" onError={() => setVideoUnavailable(true)}><source src={videoSrc} type="video/mp4" /></video>}
+    {videoSrc && !reduceMotion && !videoUnavailable && <video className={`hero-video${videoReady ? ' is-ready' : ''}`} autoPlay muted loop playsInline preload="auto" {...(posterSrc ? { poster: posterSrc } : {})} aria-hidden="true" onPlaying={() => setVideoReady(true)} onError={() => setVideoUnavailable(true)}><source src={videoSrc} type="video/mp4" /></video>}
     <div className="hero-shade" />
     <div className="hero-content">
       <p className="eyebrow hero-intro">YOUR NEIGHBOURHOOD PHARMACY <span aria-hidden="true">·</span> BENIN CITY</p>
-      <h1 id="hero-title" className="hero-title"><span className="hero-phrase hero-phrase--first"><SplitText text="Care that feels" className="hero-split" tag="span" textAlign="left" splitType="words" effect="rise" trigger="load" delay={75} duration={0.72} /></span>{' '}<em className="hero-phrase hero-phrase--last"><SplitText text="Closer to home" className="hero-split" tag="span" textAlign="left" splitType="words" effect="rise" trigger="load" delay={75} duration={0.72} /></em></h1>
+      <h1 id="hero-title" className="hero-title"><span className="hero-phrase hero-phrase--first"><span className="hero-word">Care</span>{' '}<span className="hero-word">that</span>{' '}<span className="hero-word">feels</span></span>{' '}<em className="hero-phrase hero-phrase--last"><span className="hero-word">Closer</span>{' '}<span className="hero-word">to</span>{' '}<span className="hero-word">home</span></em></h1>
       <p className="hero-copy">A warm welcome and thoughtful pharmacy care, right here in our community.</p>
       <div className="hero-actions"><a className="button button-light" href={ENQUIRY_FORM_URL}>Enquire with us</a><a className="hero-explore" href="#about">Explore Vicson</a></div>
     </div>

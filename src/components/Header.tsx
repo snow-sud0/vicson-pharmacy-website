@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ENQUIRY_FORM_URL, headerNavigation } from '../config/site'
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 24)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)

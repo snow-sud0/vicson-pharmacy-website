@@ -9,5 +9,5 @@ export const siteImages = {
 
 export const siteVideos = {
   hero: '/videos/vicson-pharmacy-hero.mp4',
-  heroPoster: '/images/pharmacist-consultation.jpg',
+  heroPoster: '/images/vicson-pharmacy-hero-poster.jpg',
 } as const
