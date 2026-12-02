@@ -389,14 +389,27 @@ button:focus-visible,
 .enquiry-section { background: var(--mist); }
 .enquiry-heading { max-width: 760px; margin: 0 auto 42px; text-align: center; }
 .enquiry-heading .eyebrow { margin-bottom: 24px; }
-.enquiry-heading h2 { font-size: var(--text-section-large); line-height: 1.04; }
+.enquiry-heading h2 { max-width: 900px; margin: 0; font-size: var(--text-section-large); line-height: 1.01; font-weight: 400; letter-spacing: -.058em; }
 .enquiry-heading > p:last-child { max-width: 620px; margin: 22px auto 0; color: var(--body); font-size: var(--text-body); line-height: 1.75; }
 .enquiry-card { width: min(100%, 900px); margin-inline: auto; padding: clamp(12px, 2vw, 24px); border: 1px solid var(--line); border-radius: 22px; background: var(--warm-white); box-shadow: 0 18px 44px rgba(35, 52, 39, .09); }
-.enquiry-frame-shell { position: relative; min-height: 860px; overflow: hidden; border: 1px solid rgba(194, 206, 194, .72); border-radius: 14px; background: var(--warm-white); }
-.enquiry-frame { display: block; width: 100%; height: 860px; border: 0; background: var(--warm-white); }
-.enquiry-loading { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; margin: 0; color: #465f4d; background: var(--warm-white); font-size: var(--text-body); }
-.enquiry-fallback { margin: 18px 4px 2px; color: var(--muted); font-size: var(--text-small); line-height: 1.6; text-align: center; }
-.enquiry-fallback a { color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.enquiry-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
+.enquiry-field { display: grid; min-width: 0; gap: 9px; color: var(--ink); font-size: var(--text-small); font-weight: 600; line-height: 1.45; letter-spacing: .005em; }
+.enquiry-field > span { display: block; }
+.enquiry-field > span > span { color: var(--forest); }
+.enquiry-field input, .enquiry-field select, .enquiry-field textarea { width: 100%; min-height: var(--control-height); appearance: auto; border: 1px solid var(--line-strong); border-radius: 10px; padding: 13px 16px; color: var(--ink); background: var(--paper); font: 400 var(--text-body)/1.5 var(--font-sans); letter-spacing: 0; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.enquiry-field input:hover:not(:disabled), .enquiry-field select:hover:not(:disabled), .enquiry-field textarea:hover:not(:disabled) { border-color: var(--sage); }
+.enquiry-field input:focus-visible, .enquiry-field select:focus-visible, .enquiry-field textarea:focus-visible { outline: 3px solid rgba(49, 82, 63, .22); outline-offset: 2px; border-color: var(--forest); }
+.enquiry-field select { appearance: none; padding-right: 46px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2331523f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; }
+.enquiry-field textarea { min-height: 150px; resize: vertical; }
+.enquiry-field input:disabled, .enquiry-field select:disabled, .enquiry-field textarea:disabled { opacity: .72; }
+.enquiry-message-field { grid-column: 1 / -1; }
+.enquiry-submit-row { display: flex; min-height: var(--control-height); align-items: center; gap: 16px; grid-column: 1 / -1; flex-wrap: wrap; }
+.enquiry-submit { min-width: 180px; border: 0; cursor: pointer; }
+.enquiry-submit:disabled { cursor: wait; opacity: .72; }
+.enquiry-submit-status { color: var(--body); font-size: var(--text-small); }
+.enquiry-feedback { margin: 0; padding: 14px 16px; border-radius: 8px; font-size: var(--text-small); line-height: 1.6; grid-column: 1 / -1; }
+.enquiry-feedback-success { color: var(--forest); background: var(--mist); }
+.enquiry-feedback-error { color: var(--forest); background: var(--sand); }
 
 /* Responsive layouts */
 @media (max-width: 75rem) {
@@ -419,6 +432,7 @@ button:focus-visible,
 }
 
 @media (max-width: 56.25rem) {
+  .enquiry-form { grid-template-columns: minmax(0, 1fr); }
   :root { --gutter: clamp(24px, 6vw, 50px); --section-space: clamp(80px, 12vw, 112px); --text-section: clamp(2.7rem, 5.8vw, 3.8rem); --text-section-large: clamp(2.9rem, 6.1vw, 4rem); }
   .intro-layout { grid-template-columns: minmax(0, 1fr); gap: 35px; min-height: 0; }
   .intro-aside { justify-self: end; max-width: 520px; }
@@ -494,7 +508,6 @@ button:focus-visible,
   .stock-note { align-items: flex-start; margin-top: 30px; font-size: 15px; }
   .stock-note span { margin-top: 2px; }
   .delivery-layout, .pharmacy-about-layout, .hours-layout, .location-layout, .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 37px; }
-  .enquiry-frame-shell, .enquiry-frame { min-height: 940px; height: 940px; }
   .delivery-visual { min-height: 335px; }
   .delivery-photo { object-position: 60% center; }
   .delivery-copy { padding: 0; }

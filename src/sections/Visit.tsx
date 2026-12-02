@@ -18,13 +18,13 @@ export function Visit() {
         <a className="location-visual" href={googleMapsUrl} target="_blank" rel="noreferrer" aria-label="View Vicson Pharmacy on Google Maps">
           <span className="location-visual-art" aria-hidden="true">
             <svg className="location-route-art" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice">
-              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#b7d4bd" strokeWidth="58" strokeLinecap="round" />
-              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#fff4e5" strokeWidth="43" strokeLinecap="round" />
-              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="#35a66f" strokeWidth="2" strokeDasharray="2 12" strokeLinecap="round" />
-              <circle cx="302" cy="125" r="54" fill="#f5c84c" />
-              <path d="M302 63c-31 0-55 24-55 54 0 40 55 98 55 98s55-58 55-98c0-30-24-54-55-54Z" fill="#145a40" />
-              <circle cx="302" cy="116" r="16" fill="#fff4e5" />
-              <circle cx="302" cy="116" r="7" fill="#f28c28" />
+              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="var(--sage)" strokeWidth="58" strokeLinecap="round" />
+              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="var(--warm-white)" strokeWidth="43" strokeLinecap="round" />
+              <path d="M-35 200C76 179 121 71 236 80c106 8 143 116 256 92 61-13 87-56 143-95" fill="none" stroke="var(--forest)" strokeWidth="2" strokeDasharray="2 12" strokeLinecap="round" />
+              <circle cx="302" cy="125" r="54" fill="var(--mist)" />
+              <path d="M302 63c-31 0-55 24-55 54 0 40 55 98 55 98s55-58 55-98c0-30-24-54-55-54Z" fill="var(--forest)" />
+              <circle cx="302" cy="116" r="16" fill="var(--warm-white)" />
+              <circle cx="302" cy="116" r="7" fill="var(--sage)" />
             </svg>
             <span className="location-art-caption"><span className="location-art-dot" /> Uselu · Benin City</span>
           </span>
