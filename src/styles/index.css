@@ -207,9 +207,11 @@ button:focus-visible,
 .location-copy h2,
 .faq-heading h2,
 .contact-inner h2 { margin: 0; font-weight: 400; letter-spacing: -.058em; }
-.intro-heading { display: flex; width: 100%; container-type: inline-size; justify-content: center; }
-.intro-heading h2 { width: min(100%, 1300px); max-width: 1300px; font-size: min(var(--text-section-large), 4.85vw); font-size: min(var(--text-section-large), 7.75cqi); line-height: 1.01; text-align: center; }
+.intro-heading { display: flex; width: 100%; container-type: inline-size; justify-content: flex-start; }
+.intro-heading h2 { width: min(100%, 1300px); max-width: 1300px; font-size: min(var(--text-section-large), 4.85vw); font-size: min(var(--text-section-large), 7.75cqi); line-height: 1.01; text-align: left; }
 .intro-heading-line { display: block; white-space: nowrap; }
+.intro-heading-line:first-child { transform: translate(-.025em, -.08em); }
+.intro-heading-line:last-child { margin: .045em 0 0 clamp(32px, 7cqi, 96px); font-size: 1.48em; line-height: .94; }
 .intro-aside { justify-self: end; max-width: 440px; padding-bottom: 10px; }
 .intro-location { display: inline-flex; align-items: center; gap: 10px; color: #526b58; font-size: var(--text-caption); font-weight: 600; letter-spacing: .08em; }
 .intro-aside p { max-width: var(--copy-measure); margin: 22px 0 0; color: var(--body); font-size: var(--text-body); line-height: 1.8; }
@@ -416,6 +418,7 @@ button:focus-visible,
   .intro-layout { grid-template-columns: minmax(0, 1fr); gap: 35px; min-height: 0; }
   .intro-heading { width: 100%; margin-right: 0; }
   .intro-heading h2 { font-size: clamp(2.5rem, 6.6vw, 3.5rem); }
+  .intro-heading-line:last-child { margin-left: clamp(28px, 7cqi, 72px); }
   .intro-aside { justify-self: end; max-width: 520px; }
   .services-heading { align-items: start; }
   .services-intro { max-width: 320px; margin-top: 20px; }
@@ -455,8 +458,10 @@ button:focus-visible,
   .scroll-cue { right: 23px; bottom: 25px; }
   .scroll-cue span { display: none; }
   .scroll-cue i { width: 32px; }
-  .intro-heading { position: relative; left: 50%; width: min(calc(100vw - 22px), calc(100% + 2 * var(--gutter))); margin: 0; transform: translateX(-50%); }
+  .intro-heading { position: relative; left: 50%; width: min(calc(100vw - 40px), calc(100% + 2 * var(--gutter))); margin: 0; transform: translateX(-50%); }
   .intro-heading h2 { font-size: clamp(1.45rem, 7vw, 2rem); line-height: 1.12; }
+  .intro-heading-line:first-child { transform: translate(-.015em, -.035em); white-space: normal; }
+  .intro-heading-line:last-child { margin: .08em 0 0 clamp(22px, 7vw, 36px); font-size: 1.45em; line-height: .98; }
   .intro-heading h2 br, .how-heading h2 br, .delivery-copy h2 br, .pharmacy-about-copy h2 br, .hours-heading h2 br, .location-copy h2 br, .faq-heading h2 br, .contact-inner h2 br { display: none; }
   .intro-aside { justify-self: stretch; }
   .intro-aside p { margin-top: 18px; }
