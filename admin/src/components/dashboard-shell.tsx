@@ -1,0 +1,10 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { Activity, Bell, ChartNoAxesCombined, ClipboardList, House, LogOut, UserRound, Users } from "lucide-react";
+import { ToastStack } from "@/components/ui";
+
+const links=[{href:"/overview",label:"Overview",icon:House},{href:"/visitors",label:"Visitors",icon:ChartNoAxesCombined},{href:"/enquiries",label:"Enquiries",icon:ClipboardList},{href:"/notifications",label:"Notifications",icon:Bell},{href:"/profile",label:"Profile",icon:UserRound}];
+export function DashboardShell({children}:{children:React.ReactNode}){const pathname=usePathname();const router=useRouter();const [toast,setToast]=useState<{id:number;kind:"success"|"error";title:string;message:string}[]>([]);const close=(id:number)=>setToast(x=>x.filter(t=>t.id!==id));async function logout(){await fetch("/api/auth/logout",{method:"POST"});router.replace("/login");}
+return <><div className="app-frame"><header className="topbar"><Link href="/overview" className="brand" aria-label="Vicson Pharmacy overview"><span className="brand-mark"><Activity size={18}/></span><span>vicson<span style={{color:"#1f8a5b"}}>.</span><small>Pharmacy analytics</small></span></Link><nav className="nav-links" aria-label="Main navigation">{links.map(({href,label})=><Link key={href} className={`nav-link ${pathname===href?"active":""}`} href={href}>{label}</Link>)}</nav><div className="nav-actions"><Link href="/notifications" aria-label="Notifications" className="icon-button"><Bell size={16}/><i className="unread-dot"/></Link><Link href="/profile" aria-label="Profile" className="avatar">BU</Link></div></header><main className="main-content">{children}</main></div><nav className="mobile-nav" aria-label="Mobile navigation">{links.map(({href,label,icon:Icon})=><Link key={href} href={href} className={`mobile-tab ${pathname===href?"active":""}`} aria-label={label}><Icon size={18}/><span>{label}</span></Link>)}</nav><ToastStack items={toast} onClose={close}/></>}

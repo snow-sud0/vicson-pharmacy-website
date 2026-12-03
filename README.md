@@ -48,3 +48,9 @@ Design tokens live in `src/styles/index.css` using Tailwind CSS theme variables.
 ## Business details
 
 Vicson Pharmacy, Uselu, Lagos Road, beside GT Foods, Benin City, Edo State, Nigeria. Monday–Saturday 7 AM–9 PM; Sunday 2 PM–6 PM. Delivery within Benin City. WhatsApp: +234 813 389 0901.
+
+## Admin dashboard and analytics
+
+The pharmacy website is a Vite app. The standalone admin dashboard lives in [`admin/`](admin/README.md) and runs as its own Next.js app. To develop the dashboard, follow its README from the `admin` folder.
+
+Copy `.env.example` to `.env.local`. Set `VITE_ANALYTICS_ENDPOINT` to the dashboard's `/api/track` URL to enable consent-based anonymous analytics. Locally, `/api/enquiry` is proxied to the admin app on port 3000. In production, set `VITE_ENQUIRY_API_URL` to the dashboard origin ending in `/api/enquiry`. Configure the real `N8N_WEBHOOK_URL` only in the dashboard's server environment; the example URL is a placeholder and the real URL is never included in the website bundle.
