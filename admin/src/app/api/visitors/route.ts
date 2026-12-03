@@ -1,4 +1,34 @@
 import { NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
-import { db } from "@/lib/db";
-export async function GET(request:Request){if(!(await isAuthenticated()))return NextResponse.json({error:"Sign in required."},{status:401});const url=new URL(request.url);const from=url.searchParams.get("from")||new Date(Date.now()-30*86400000).toISOString().slice(0,10);const to=url.searchParams.get("to")||new Date().toISOString().slice(0,10);const start=(date:string)=>{const[y,m,d]=date.split("-").map(Number);return new Date(Date.UTC(y,m-1,d)-3600000).toISOString()};const monthly=url.searchParams.get("group")==="month";const dateExpr=monthly?"strftime('%Y-%m-01',happened_at,'+1 hour')":"date(happened_at,'+1 hour')";const rows=db.prepare(`SELECT ${dateExpr} AS date,SUM(CASE WHEN event='page_view' THEN 1 ELSE 0 END) AS views,COUNT(DISTINCT CASE WHEN event='page_view' THEN visitor_id END) AS visitors,SUM(CASE WHEN event='enquire_click' THEN 1 ELSE 0 END) AS clicks,SUM(CASE WHEN event='time_on_site' THEN duration_seconds ELSE 0 END) AS time_seconds,SUM(CASE WHEN event='time_on_site' AND duration_seconds>0 THEN 1 ELSE 0 END) AS sessions FROM events WHERE happened_at>=? AND happened_at<? GROUP BY ${dateExpr} ORDER BY date DESC`).all(start(from),start(new Date(Date.parse(`${to}T00:00:00Z`)+86400000).toISOString().slice(0,10))) as any[];return NextResponse.json({rows});}
+import { getDb } from "@/lib/db";
+
+export const runtime = "nodejs";
+
+function startOfLagosDay(date: string) {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day) - 3600000).toISOString();
+}
+
+export async function GET(request: Request) {
+  if (!(await isAuthenticated())) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  const url = new URL(request.url);
+  const from = url.searchParams.get("from") || new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const to = url.searchParams.get("to") || new Date().toISOString().slice(0, 10);
+  const endDate = new Date(Date.parse(`${to}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  const grouping = url.searchParams.get("group") === "month" ? "month" : "day";
+  const truncUnit = grouping === "month" ? "month" : "day";
+  const sql = await getDb();
+  const rows = await sql`
+    SELECT
+      TO_CHAR(DATE_TRUNC(${truncUnit}, happened_at AT TIME ZONE 'Africa/Lagos'), 'YYYY-MM-DD') AS date,
+      COUNT(*) FILTER (WHERE event = 'page_view')::int AS views,
+      COUNT(DISTINCT visitor_id) FILTER (WHERE event = 'page_view')::int AS visitors,
+      COUNT(*) FILTER (WHERE event = 'enquire_click')::int AS clicks,
+      COALESCE(SUM(duration_seconds) FILTER (WHERE event = 'time_on_site'), 0)::int AS time_seconds,
+      COUNT(*) FILTER (WHERE event = 'time_on_site' AND duration_seconds > 0)::int AS sessions
+    FROM events
+    WHERE happened_at >= ${startOfLagosDay(from)} AND happened_at < ${startOfLagosDay(endDate)}
+    GROUP BY DATE_TRUNC(${truncUnit}, happened_at AT TIME ZONE 'Africa/Lagos')
+    ORDER BY date DESC`;
+  return NextResponse.json({ rows });
+}

@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { CUSTOMER_ENQUIRY_WEBHOOK_URL } from '../config/site'
+import { CUSTOMER_ENQUIRY_API_URL } from '../config/site'
 import { SectionReveal } from '../components/SectionReveal'
 
 type EnquiryValues = {
@@ -39,11 +39,11 @@ export function EnquiryForm() {
     setFeedback(null)
 
     try {
-      if (!CUSTOMER_ENQUIRY_WEBHOOK_URL) {
-        throw new Error('Enquiry delivery is not configured. Set VITE_ENQUIRY_WEBHOOK_URL in the website environment.')
+      if (!CUSTOMER_ENQUIRY_API_URL) {
+        throw new Error('Enquiry delivery is not configured. Set VITE_ENQUIRY_API_URL in the website environment.')
       }
 
-      const response = await fetch(CUSTOMER_ENQUIRY_WEBHOOK_URL, {
+      const response = await fetch(CUSTOMER_ENQUIRY_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -63,7 +63,7 @@ export function EnquiryForm() {
       setFeedback({
         type: 'error',
         message: error instanceof Error && error.message.startsWith('Enquiry delivery is not configured')
-          ? 'Enquiry delivery is not configured. Set VITE_ENQUIRY_WEBHOOK_URL in the website environment, then try again. Your information is still here.'
+          ? 'Enquiry delivery is not configured. Set VITE_ENQUIRY_API_URL in the website environment, then try again. Your information is still here.'
           : 'We could not send your enquiry just now. Please check your connection and try again. Your information is still here.',
       })
     } finally {

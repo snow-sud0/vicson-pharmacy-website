@@ -9,19 +9,28 @@
   function setCookie(name, value, days) { document.cookie = name + "=" + encodeURIComponent(value) + "; Max-Age=" + days*86400 + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : ""); }
   function id() { var value = cookie(visitorKey); if (!value) { value = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); setCookie(visitorKey, value, 180); } return value; }
   function send(event, duration) {
-    var body = JSON.stringify({ event: event, path: location.pathname, visitorId: id(), device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop", referrer: document.referrer ? new URL(document.referrer).hostname : "Direct", durationSeconds: duration || 0 });
+    var eventPath = event === "section_view" ? location.pathname + location.hash : location.pathname;
+    var body = JSON.stringify({ event: event, path: eventPath, visitorId: id(), device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop", referrer: document.referrer ? new URL(document.referrer).hostname : "Direct", durationSeconds: duration || 0 });
     if (navigator.sendBeacon) navigator.sendBeacon(endpoint, new Blob([body], { type: "text/plain;charset=UTF-8" }));
     else fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true, mode: "cors" }).catch(function () {});
   }
   function track() {
-    var started = Date.now(); var closed = false; var currentPath = location.pathname;
+    var started = Date.now(); var closed = false; var currentPath = location.pathname; var currentHash = location.hash;
     function finish() { if (closed) return; closed = true; send("time_on_site", Math.min(7200, Math.round((Date.now() - started) / 1000))); }
-    function routeChanged() { if (location.pathname === currentPath) return; finish(); currentPath = location.pathname; started = Date.now(); closed = false; send("page_view"); }
+    function routeChanged() {
+      var pathChanged = location.pathname !== currentPath;
+      var hashChanged = location.hash !== currentHash;
+      if (!pathChanged && !hashChanged) return;
+      if (pathChanged) { finish(); currentPath = location.pathname; started = Date.now(); closed = false; send("page_view"); }
+      currentHash = location.hash;
+      if (currentHash) send("section_view");
+    }
     send("page_view");
+    if (location.hash) send("section_view");
     document.addEventListener("click", function (event) { var target = event.target.closest("[data-vicson-enquire], a[href='#enquiry-form']"); if (target) send("enquire_click"); });
     var push = history.pushState; history.pushState = function () { var result = push.apply(this, arguments); routeChanged(); return result; };
     var replace = history.replaceState; history.replaceState = function () { var result = replace.apply(this, arguments); routeChanged(); return result; };
-    window.addEventListener("popstate", routeChanged); window.addEventListener("pagehide", finish);
+    window.addEventListener("popstate", routeChanged); window.addEventListener("hashchange", routeChanged); window.addEventListener("pagehide", finish);
   }
   if (cookie(consentKey) === "accepted") { track(); return; }
   if (cookie(consentKey) === "rejected") return;

@@ -74,7 +74,7 @@ Floating top nav (becomes a bottom tab bar or menu on mobile): **Overview, Visit
 - Table of daily numbers, sortable, with **Export CSV**
 
 ### Enquiries
-- Read the Google Sheet CSV (columns: Date, Name, Email, Phone, Message, Label, Contacted)
+- Read the private Google Sheet through the authenticated server-side Sheets API (columns: Date, Name, Email, Phone, Message, Label, Contacted)
 - Counts for total, HOT, WARM, CHECK, waiting now, and the oldest waiting lead
 - Latest 20 rows, newest first, with search and filter by label and contacted status
 - Auto-refresh every 60 seconds, with a "Last updated" time
@@ -91,7 +91,7 @@ Floating top nav (becomes a bottom tab bar or menu on mobile): **Overview, Visit
 ## 4. Functional requirements
 
 - **Tracking:** add a lightweight page-view tracker snippet for the pharmacy website (page path, timestamp, anonymous visitor ID in a cookie, device type, referrer, Enquire-button click event). No personal data in analytics. Honour a basic cookie notice.
-- **Backend/data:** keep it simple and deployable. Suggest and implement one of: Next.js API routes + Supabase/Postgres, or a small Node API + SQLite. Provide the tracking endpoint, aggregation queries (by hour, day, month), and a seed script with realistic **test data** so charts look alive from first run.
+- **Backend/data:** use Next.js API routes, Neon Postgres for persistent Vercel storage, and a private server-side Google Sheets connection for enquiries. Provide the tracking endpoint, aggregation queries (by hour, day, month), and a development-only seed script with realistic **test data**.
 - **Auth:** single admin account, hashed password, session cookie. Protect all dashboard routes.
 - **Stack:** React (Next.js preferred), TypeScript, Tailwind CSS, a charting library (Recharts or similar). Components should be reusable (StatTile, GlassPanel, PillNav, Chip, Toast, Modal, DateRangeToggle).
 - **States:** loading skeletons, empty states, error states with retry, and success/error toasts in the reference style.
