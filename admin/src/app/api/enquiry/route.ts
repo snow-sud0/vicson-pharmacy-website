@@ -1,4 +1,4 @@
-import { createHash, createHmac } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 
@@ -65,29 +65,31 @@ export async function POST(request: Request) {
   if (!webhook) return NextResponse.json({ error: "Enquiry delivery is not configured on the dashboard server." }, { status: 503, headers: cors(origin) });
 
   const body = await request.json().catch(() => null);
-  if (!body || typeof body !== "object") return NextResponse.json({ error: "Enter the enquiry details and try again." }, { status: 400, headers: cors(origin) });
+  if (!body || typeof body !== "object") return NextResponse.json({ error: "Enter your name and email, then try again." }, { status: 400, headers: cors(origin) });
   const enquiry = {
     name: String(body.name || "").trim().slice(0, 120),
     email: String(body.email || "").trim().slice(0, 254),
     phone: String(body.phone || "").trim().slice(0, 40),
-    business: String(body.business || "").trim().slice(0, 120),
     message: String(body.message || "").trim().slice(0, 3000),
   };
-  if (enquiry.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email) || enquiry.phone.length < 7 || !enquiry.business) {
-    return NextResponse.json({ error: "Check the required name, email, phone and enquiry fields." }, { status: 400, headers: cors(origin) });
+  if (enquiry.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
+    return NextResponse.json({ error: "Enter a valid name and email address." }, { status: 400, headers: cors(origin) });
   }
 
   const limit = await allowRequest(requestBucket(request));
   if (!limit.allowed) {
     const headers = cors(origin);
     headers.set("Retry-After", String(limit.retryAfter));
-    return NextResponse.json({ error: "Too many enquiries from this connection. Try again in a few minutes." }, { status: 429, headers });
+    return NextResponse.json({ error: "Too many messages. Please try again in a few minutes." }, { status: 429, headers });
   }
+
+  // Honeypot submissions get a normal success response but are not forwarded.
+  if (String(body.website || "").trim()) return NextResponse.json({ ok: true }, { status: 202, headers: cors(origin) });
 
   try {
     const response = await fetch(webhook, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Request-Id": createHash("sha256").update(`${Date.now()}-${requestBucket(request)}`).digest("hex") },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(enquiry),
       cache: "no-store",
       signal: AbortSignal.timeout(12_000),
@@ -95,6 +97,6 @@ export async function POST(request: Request) {
     if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
     return NextResponse.json({ ok: true }, { status: 202, headers: cors(origin) });
   } catch {
-    return NextResponse.json({ error: "Enquiry delivery failed. Please try again later." }, { status: 502, headers: cors(origin) });
+    return NextResponse.json({ error: "We couldn’t send your message. Please try again." }, { status: 502, headers: cors(origin) });
   }
 }

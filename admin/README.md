@@ -21,7 +21,7 @@ The dashboard reads enquiries through the authenticated Google Sheets API. It do
 
 The first row must contain `Date,Name,Email,Phone,Message,Label,Contacted`. Accepted dates include ISO format or UK day/month/year format. Accepted labels are HOT, WARM and CHECK. CHECK should be reserved for messages that need pharmacist attention. The dashboard reads the sheet on each refresh and shows the newest 20 rows.
 
-The n8n workflow should append each validated enquiry to this same sheet and return a successful webhook response only after the row is written. Set its active production webhook URL as `N8N_WEBHOOK_URL` on the dashboard server. The form sends to the dashboard's rate-limited `/api/public-enquiries` relay; the n8n URL stays on the server. Set `PHARMACY_SITE_ORIGIN` to the exact website origin.
+The n8n workflow should accept `{ name, email, phone, message }`, append each enquiry to this same sheet, and return a successful webhook response only after the row is written. Set its active production webhook URL as `N8N_WEBHOOK_URL` on the dashboard server. The form sends to the dashboard's rate-limited `/api/enquiry` relay; the n8n URL stays on the server. For local development, Vite proxies `/api/enquiry` to `localhost:3000`; in production set `VITE_ENQUIRY_API_URL` to the dashboard origin ending in `/api/enquiry`. Set `PHARMACY_SITE_ORIGIN` to the exact website origin.
 
 ## Add the tracker to the pharmacy website
 

@@ -1,6 +1,6 @@
 /** In-page destination shared by every Enquire call to action. */
 export const ENQUIRY_FORM_URL = '#enquiry-form'
-export const CUSTOMER_ENQUIRY_API_URL = import.meta.env.VITE_ENQUIRY_API_URL ?? ''
+export const ENQUIRY_API_URL = import.meta.env.VITE_ENQUIRY_API_URL ?? '/api/enquiry'
 
 /** User-supplied street address used for Vicson Pharmacy map and directions searches. */
 export const PHARMACY_ADDRESS = 'Uselu, Lagos Road, beside GT Foods, Benin City, Edo State, Nigeria'
