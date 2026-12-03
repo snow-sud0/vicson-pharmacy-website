@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { hash } from "bcryptjs";
+import { ensureAdminAccount } from "@/lib/admin-initialization";
 
 type Sql = (strings: TemplateStringsArray, ...values: unknown[]) => Promise<Record<string, any>[]>;
 const globalForDb = globalThis as typeof globalThis & {
@@ -55,17 +55,7 @@ export async function getDb(): Promise<Sql> {
 
 export async function ensureAdmin() {
   const sql = await getDb();
-  const email = (process.env.ADMIN_EMAIL || "benson@vicsonpharmacy.ng").trim().toLowerCase();
-  const existing = await sql`SELECT id FROM admins WHERE email = ${email} LIMIT 1`;
-  if (existing.length) return;
-
-  const password = process.env.ADMIN_PASSWORD || "ChangeThisBeforeDeploying_2026!";
-  if (process.env.NODE_ENV === "production" && (!process.env.ADMIN_PASSWORD || password.length < 12 || password === "ChangeThisBeforeDeploying_2026!")) {
-    throw new Error("Set ADMIN_PASSWORD to a unique value of at least 12 characters before initializing the production admin account.");
-  }
-  await sql`INSERT INTO admins (email, password_hash, name, phone)
-    VALUES (${email}, ${await hash(password, 12)}, 'Benson Umuenyen', '+234 803 000 0000')
-    ON CONFLICT (email) DO NOTHING`;
+  await ensureAdminAccount(sql);
 }
 
 export type Enquiry = {

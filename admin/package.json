@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seed": "node scripts/seed.mjs",
+    "seed": "node --experimental-strip-types scripts/seed.mjs",
+    "test:admin-init": "node --experimental-strip-types --test scripts/test-admin-initialization.mjs",
     "test:tracker": "node scripts/test-tracker.mjs"
   },
   "dependencies": {

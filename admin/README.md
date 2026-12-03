@@ -6,14 +6,14 @@ A standalone admin dashboard for Vicson Pharmacy. It stores anonymous analytics 
 
 1. Install Node.js 22.13 or later.
 2. Create a Neon Postgres database and copy its connection string to `DATABASE_URL`.
-3. Copy `.env.example` to `.env.local` and set a private admin password plus a random `SESSION_SECRET` (32 or more characters).
+3. Copy `.env.example` to `.env.local` and set `ADMIN_EMAIL` (valid, at most 254 characters), `ADMIN_NAME` (2–120 characters), a unique `ADMIN_PASSWORD` (at least 12 characters), and a random `SESSION_SECRET` (at least 32 characters). `ADMIN_PHONE` is optional and defaults to an empty string.
 4. Install dependencies with `npm install`.
 5. Run `npm run seed` only for a development database to add synthetic analytics records.
 6. Run `npm run dev`, then open http://localhost:3000.
 
 Run `npm run build` to check the production app and `npm run test:tracker` to verify section hash changes and Enquire clicks are recorded without customer details.
 
-The default local admin email is `benson@vicsonpharmacy.ng`; its password is read from `ADMIN_PASSWORD`. Change it before deploying. The session cookie is HTTP-only, SameSite=Lax, and secure in production. Set `NEXT_PUBLIC_APP_URL` to the dashboard origin.
+The first admin account is initialized on the first login request only when the `admins` table is empty. Set `ADMIN_EMAIL`, `ADMIN_NAME` (2–120 characters), and `ADMIN_PASSWORD` to the intended account details; `ADMIN_PHONE` is optional. There are no built-in identity or password defaults. The initialization hashes the configured password and does not update or replace an existing account on later requests. Changing these environment variables after initialization does not change the stored email, profile, or password. Use the authenticated profile and password settings to update the name, phone, and password. The current profile page does not support changing the login email; handle an email change through a controlled account migration. The session cookie is HTTP-only, SameSite=Lax, and secure in production. Set `NEXT_PUBLIC_APP_URL` to the dashboard origin.
 
 ## Connect a private Google Sheet
 
@@ -41,7 +41,7 @@ The tracker asks for analytics consent before recording events. It records path,
 
 ## Database and deployment
 
-The dashboard uses Neon Postgres through Neon's serverless HTTP driver, so visits and login throttling persist across Vercel function instances. Set `DATABASE_URL` in the Vercel project for the `admin` root directory. Database tables are created idempotently on first use. Set all admin, database, Google service-account, and n8n values in Vercel's server environment; set `VITE_ANALYTICS_ENDPOINT` and `VITE_ENQUIRY_API_URL` in the website project. Never seed the production database: the seed command creates synthetic test visits.
+The dashboard uses Neon Postgres through Neon's serverless HTTP driver, so visits and login throttling persist across Vercel function instances. Set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD`, and `SESSION_SECRET` in the dashboard's Vercel project before its first login request. `ADMIN_PHONE` is optional. Database initialization uses only `CREATE TABLE IF NOT EXISTS` and `CREATE INDEX IF NOT EXISTS`; it is idempotent and does not drop or delete existing data. Set Google service-account and n8n values in the dashboard's server environment; set `VITE_ANALYTICS_ENDPOINT` and `VITE_ENQUIRY_API_URL` in the website project. Never seed the production database: the seed command creates synthetic test visits.
 
 ## Security and privacy
 

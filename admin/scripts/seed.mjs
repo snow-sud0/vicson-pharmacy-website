@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
-import bcrypt from "bcryptjs";
 import { existsSync } from "node:fs";
+import { ensureAdminAccount } from "../src/lib/admin-initialization.ts";
 
 if (!process.env.DATABASE_URL && existsSync(".env.local") && process.loadEnvFile) process.loadEnvFile(".env.local");
 if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL in .env.local before seeding the demo database.");
@@ -27,14 +27,7 @@ await sql`CREATE TABLE IF NOT EXISTS public_enquiry_limits (
   window_started_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 )`;
 
-const email = (process.env.ADMIN_EMAIL || "benson@vicsonpharmacy.ng").trim().toLowerCase();
-const password = process.env.ADMIN_PASSWORD || "ChangeThisBeforeDeploying_2026!";
-if (process.env.NODE_ENV === "production" && (!process.env.ADMIN_PASSWORD || password.length < 12 || password === "ChangeThisBeforeDeploying_2026!")) {
-  throw new Error("Use a unique ADMIN_PASSWORD of at least 12 characters before seeding production.");
-}
-await sql`INSERT INTO admins (email, password_hash, name, phone)
-  VALUES (${email}, ${await bcrypt.hash(password, 12)}, 'Benson Umuenyen', '+234 803 000 0000')
-  ON CONFLICT (email) DO NOTHING`;
+await ensureAdminAccount(sql);
 
 const countRows = await sql`SELECT COUNT(*)::int AS total FROM events`;
 if (Number(countRows[0].total) === 0) {
