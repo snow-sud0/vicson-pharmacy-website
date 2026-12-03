@@ -39,6 +39,10 @@ export function EnquiryForm() {
     setFeedback(null)
 
     try {
+      if (!CUSTOMER_ENQUIRY_WEBHOOK_URL) {
+        throw new Error('Enquiry delivery is not configured. Set VITE_ENQUIRY_WEBHOOK_URL in the website environment.')
+      }
+
       const response = await fetch(CUSTOMER_ENQUIRY_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -55,10 +59,12 @@ export function EnquiryForm() {
 
       setValues(emptyEnquiry)
       setFeedback({ type: 'success', message: 'Thank you. Your enquiry has been sent successfully.' })
-    } catch {
+    } catch (error) {
       setFeedback({
         type: 'error',
-        message: 'We could not send your enquiry just now. Please check your connection and try again. Your information is still here.',
+        message: error instanceof Error && error.message.startsWith('Enquiry delivery is not configured')
+          ? 'Enquiry delivery is not configured. Set VITE_ENQUIRY_WEBHOOK_URL in the website environment, then try again. Your information is still here.'
+          : 'We could not send your enquiry just now. Please check your connection and try again. Your information is still here.',
       })
     } finally {
       submittingRef.current = false
