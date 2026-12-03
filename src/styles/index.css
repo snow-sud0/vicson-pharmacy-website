@@ -195,7 +195,9 @@ button:focus-visible,
 
 /* Editorial introduction */
 .about { background: var(--warm-white); }
-.intro-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .62fr); gap: clamp(44px, 8vw, 132px); align-items: end; min-height: 360px; }
+.about.section-pad { padding-inline: clamp(24px, 3vw, 56px); }
+.about.section-pad > * { max-width: 1760px; }
+.intro-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, .5fr); gap: clamp(24px, 2.5vw, 52px); align-items: end; min-height: 360px; }
 .intro-heading h2,
 .services-heading h2,
 .how-heading h2,
@@ -205,8 +207,8 @@ button:focus-visible,
 .location-copy h2,
 .faq-heading h2,
 .contact-inner h2 { margin: 0; font-weight: 400; letter-spacing: -.058em; }
-.intro-heading { display: flex; justify-content: center; }
-.intro-heading h2 { width: min(100%, 860px); max-width: 860px; font-size: clamp(2.25rem, 3.9vw, 3.5rem); line-height: 1.08; text-align: center; }
+.intro-heading { display: flex; width: 100%; container-type: inline-size; justify-content: center; }
+.intro-heading h2 { width: min(100%, 1300px); max-width: 1300px; font-size: min(var(--text-section-large), 4.85vw); font-size: min(var(--text-section-large), 7.75cqi); line-height: 1.01; text-align: center; }
 .intro-heading-line { display: block; white-space: nowrap; }
 .intro-aside { justify-self: end; max-width: 440px; padding-bottom: 10px; }
 .intro-location { display: inline-flex; align-items: center; gap: 10px; color: #526b58; font-size: var(--text-caption); font-weight: 600; letter-spacing: .08em; }
@@ -412,6 +414,8 @@ button:focus-visible,
   .enquiry-form { grid-template-columns: minmax(0, 1fr); }
   :root { --gutter: clamp(24px, 6vw, 50px); --section-space: clamp(80px, 12vw, 112px); --text-section: clamp(2.7rem, 5.8vw, 3.8rem); --text-section-large: clamp(2.9rem, 6.1vw, 4rem); }
   .intro-layout { grid-template-columns: minmax(0, 1fr); gap: 35px; min-height: 0; }
+  .intro-heading { width: 100%; margin-right: 0; }
+  .intro-heading h2 { font-size: clamp(2.5rem, 6.6vw, 3.5rem); }
   .intro-aside { justify-self: end; max-width: 520px; }
   .services-heading { align-items: start; }
   .services-intro { max-width: 320px; margin-top: 20px; }
@@ -429,6 +433,7 @@ button:focus-visible,
 
 @media (max-width: 37.5rem) {
   :root { --gutter: 22px; --section-space: 78px; --text-body: 1rem; --text-small: .9375rem; --text-section: clamp(2.25rem, 9.5vw, 3.5rem); --text-section-large: clamp(2.2rem, 10vw, 3.6rem); }
+  .about.section-pad { padding-inline: var(--gutter); }
   h1, h2, h3 { text-wrap: balance; }
   html { scroll-padding-top: 74px; }
   .site-header, .site-header.is-scrolled { height: 72px; padding-inline: 19px; }
@@ -450,7 +455,8 @@ button:focus-visible,
   .scroll-cue { right: 23px; bottom: 25px; }
   .scroll-cue span { display: none; }
   .scroll-cue i { width: 32px; }
-  .intro-heading h2 { font-size: clamp(1.3rem, 6.5vw, 1.75rem); line-height: 1.16; }
+  .intro-heading { position: relative; left: 50%; width: min(calc(100vw - 22px), calc(100% + 2 * var(--gutter))); margin: 0; transform: translateX(-50%); }
+  .intro-heading h2 { font-size: clamp(1.45rem, 7vw, 2rem); line-height: 1.12; }
   .intro-heading h2 br, .how-heading h2 br, .delivery-copy h2 br, .pharmacy-about-copy h2 br, .hours-heading h2 br, .location-copy h2 br, .faq-heading h2 br, .contact-inner h2 br { display: none; }
   .intro-aside { justify-self: stretch; }
   .intro-aside p { margin-top: 18px; }
