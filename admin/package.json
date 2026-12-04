@@ -8,6 +8,7 @@
     "start": "next start",
     "seed": "node --experimental-strip-types scripts/seed.mjs",
     "test:admin-init": "node --experimental-strip-types --test scripts/test-admin-initialization.mjs",
+    "test:visitors": "node --experimental-strip-types --test scripts/test-visitors-query.mjs",
     "test:tracker": "node scripts/test-tracker.mjs"
   },
   "dependencies": {
