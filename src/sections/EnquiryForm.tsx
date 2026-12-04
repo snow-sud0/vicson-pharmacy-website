@@ -6,6 +6,7 @@ type EnquiryValues = {
   name: string
   email: string
   phone: string
+  business: string
   message: string
   website: string
 }
@@ -14,6 +15,7 @@ const emptyEnquiry: EnquiryValues = {
   name: '',
   email: '',
   phone: '',
+  business: '',
   message: '',
   website: '',
 }
@@ -47,12 +49,14 @@ export function EnquiryForm() {
           name: values.name.trim(),
           email: values.email.trim(),
           phone: values.phone.trim(),
-          message: values.message.trim(),
+          business: values.business.trim(),
+          message: values.message.trim() || 'General enquiry',
           website: values.website,
         }),
       })
 
-      if (!response.ok) throw new Error(`Request failed with status ${response.status}`)
+      const result = await response.json().catch(() => null)
+      if (!response.ok || result?.ok !== true) throw new Error('The server did not confirm delivery')
 
       setValues(emptyEnquiry)
       setFeedback({ type: 'success', message: "Thanks, we'll be in touch" })
@@ -90,6 +94,10 @@ export function EnquiryForm() {
           <label className="enquiry-field">
             <span>Phone (optional)</span>
             <input autoComplete="tel" name="phone" type="tel" value={values.phone} onChange={handleChange} disabled={isSubmitting} />
+          </label>
+          <label className="enquiry-field">
+            <span>Business (optional)</span>
+            <input autoComplete="organization" name="business" value={values.business} onChange={handleChange} disabled={isSubmitting} />
           </label>
           <label className="enquiry-field enquiry-message-field">
             <span>Message (optional)</span>

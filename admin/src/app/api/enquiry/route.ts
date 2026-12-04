@@ -62,19 +62,25 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (!originAllowed(origin)) return NextResponse.json({ error: "This website is not allowed to submit enquiries." }, { status: 403 });
   const webhook = process.env.N8N_WEBHOOK_URL;
-  if (!webhook) return NextResponse.json({ error: "Enquiry delivery is not configured on the dashboard server." }, { status: 503, headers: cors(origin) });
+  const apiKey = process.env.N8N_API_KEY;
+  if (!webhook || !apiKey) return NextResponse.json({ error: "Enquiry delivery is not configured on the dashboard server." }, { status: 503, headers: cors(origin) });
 
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return NextResponse.json({ error: "Enter your name and email, then try again." }, { status: 400, headers: cors(origin) });
   const enquiry = {
-    name: String(body.name || "").trim().slice(0, 120),
-    email: String(body.email || "").trim().slice(0, 254),
-    phone: String(body.phone || "").trim().slice(0, 40),
-    message: String(body.message || "").trim().slice(0, 3000),
+    name: typeof body.name === "string" ? body.name.trim() : "",
+    email: typeof body.email === "string" ? body.email.trim() : "",
+    phone: typeof body.phone === "string" ? body.phone.trim() : "",
+    business: typeof body.business === "string" ? body.business.trim() : "",
+    message: typeof body.message === "string" ? body.message.trim() : "",
   };
-  if (enquiry.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {
+  if (String(body.website || "").trim()) {
+    return NextResponse.json({ error: "Please check the form and try again." }, { status: 400, headers: cors(origin) });
+  }
+  if (enquiry.name.length < 2 || enquiry.name.length > 120 || enquiry.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email) || enquiry.phone.length > 40 || enquiry.business.length > 200 || enquiry.message.length > 3000) {
     return NextResponse.json({ error: "Enter a valid name and email address." }, { status: 400, headers: cors(origin) });
   }
+  enquiry.message = enquiry.message || "General enquiry";
 
   const limit = await allowRequest(requestBucket(request));
   if (!limit.allowed) {
@@ -83,13 +89,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Too many messages. Please try again in a few minutes." }, { status: 429, headers });
   }
 
-  // Honeypot submissions get a normal success response but are not forwarded.
-  if (String(body.website || "").trim()) return NextResponse.json({ ok: true }, { status: 202, headers: cors(origin) });
-
   try {
     const response = await fetch(webhook, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-api-key": apiKey },
       body: JSON.stringify(enquiry),
       cache: "no-store",
       signal: AbortSignal.timeout(12_000),
